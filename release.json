@@ -1,8 +1,8 @@
 {
-  "version": "0.99.10-roads",
+  "version": "0.99.15-bearings",
   "shell": "4a7642b1e7d3d0",
-  "loader": "86cfaa2884d451.loader.js",
-  "code": "4a9cc3338341a3.wasm.unityweb",
-  "framework": "4cc83d2af25aaf.framework.js.unityweb",
-  "data": "70325e27ebe9a6.data.unityweb"
+  "loader": "a54df348fa50dc.loader.js",
+  "code": "c93863e493fa83.wasm.unityweb",
+  "framework": "8d00313e9d88a5.framework.js.unityweb",
+  "data": "222f516e4838db.data.unityweb"
 }
