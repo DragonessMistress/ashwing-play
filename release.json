@@ -1,8 +1,8 @@
 {
-  "version": "0.99.35-upwind",
-  "shell": "4a7642b1e7d3d0",
-  "loader": "d742de8743eebd.loader.js",
-  "code": "43fa231a4ddfc2.wasm.unityweb",
-  "framework": "4c84006c65ef17.framework.js.unityweb",
-  "data": "a89c2c4a965042.data.unityweb"
+  "version": "0.99.38-moonrise",
+  "shell": "90cd48f2125b8e",
+  "loader": "64fc38fef09308.loader.js",
+  "code": "87071c69201f33.wasm.unityweb",
+  "framework": "2b3d696d124833.framework.js.unityweb",
+  "data": "5b85e071133a7f.data.unityweb"
 }
