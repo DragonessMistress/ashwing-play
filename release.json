@@ -1,8 +1,8 @@
 {
-  "version": "0.8-journey",
-  "shell": "d621d873527896",
-  "loader": "0ba9a5cc7ba5a0.loader.js",
-  "code": "3ed39a6ec7c2a9.wasm.unityweb",
-  "framework": "5a0452c790c328.framework.js.unityweb",
-  "data": "053ba8651f4c9b.data.unityweb"
+  "version": "0.94-elder",
+  "shell": "473886d485cbc5",
+  "loader": "1dadd9ed0eb366.loader.js",
+  "code": "5a23310e13e8d7.wasm.unityweb",
+  "framework": "7e1c81d73efd90.framework.js.unityweb",
+  "data": "9982f041d4036a.data.unityweb"
 }

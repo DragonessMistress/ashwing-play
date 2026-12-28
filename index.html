@@ -40,20 +40,34 @@ button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28
 const $ = id=>document.getElementById(id);
 const canvas=$('game'), portrait = matchMedia('(orientation: portrait)');
 const gameRoot=new URL('.',location.href);
-let instance, release, pixelRatio, lastCheck=Date.now();
+let instance, release, pixelRatio, lastCheck=Date.now(),detail=0;
 function fit() {
   canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
+  const pixels=[925000,700000,540000,395000][detail];
+  pixelRatio=Math.min(window.devicePixelRatio||1,[1.72,1.52,1.33,1.14][detail],Math.sqrt(pixels/Math.max(1,innerWidth*innerHeight)));
+  const width=Math.max(1,Math.round(innerWidth*pixelRatio)),height=Math.max(1,Math.round(innerHeight*pixelRatio));
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
   const s=getComputedStyle($('safe'));
   window.ashSafe=[s.paddingLeft,s.paddingTop,s.paddingRight,s.paddingBottom].map(parseFloat);
 }
 function visibility() {
   if(instance) instance.SendMessage('Ashwing','BrowserVisibility',document.hidden||portrait.matches?'away':'back');
+  if(instance&&!document.hidden&&Date.now()-lastCheck>60000){
+    lastCheck=Date.now();
+    latest().then(m=>{if(m.version!==release.version)instance.SendMessage('Ashwing','NewVersion',m.version)}).catch(()=>{});
+  }
 }
+window.ashDetail=level=>{detail=level;fit()};
 fit();
 addEventListener('resize',fit);
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 portrait.addEventListener('change',visibility);
 document.addEventListener('visibilitychange',visibility);
+addEventListener('pageshow',()=>{fit();visibility()});
+addEventListener('storage',e=>{
+  if(instance&&(e.key==='orra.ashwing.a'||e.key==='orra.ashwing.b'))instance.SendMessage('Ashwing','SaveChanged','changed');
+});
 addEventListener('pagehide',()=>{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
@@ -83,26 +97,22 @@ $('pick').onchange=async e=>{
 const latest=async()=>{const r=await fetch('release.json?now='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Release unavailable');return r.json()};
 async function start(){
   const m=release=await latest();
-  if(m.shell!=='d621d873527896' && !new URLSearchParams(location.search).has('rev')){
+  if(m.shell!=='473886d485cbc5' && new URLSearchParams(location.search).get('rev')!==m.shell){
     location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
   }
   $('version').textContent=m.version;
   const s=document.createElement('script');
   s.src=m.loader;
   await new Promise((ok,fail)=>{s.onload=ok;s.onerror=fail;document.body.appendChild(s)});
-  pixelRatio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1120000/(innerHeight*innerWidth)));
   const cfg={dataUrl:m.data,frameworkUrl:m.framework,codeUrl:m.code,productName:'Ashwing',
-    companyName:'Orra',productVersion:m.version,devicePixelRatio:pixelRatio,matchWebGLToCanvasSize:true,
+    companyName:'Orra',productVersion:m.version,devicePixelRatio:pixelRatio,matchWebGLToCanvasSize:false,
     showBanner:(message,type)=>{if(type==='error')error(message);else console.warn(message)}};
   instance=await createUnityInstance(canvas,cfg,p=>{
     $('bar').style.width=(p*100)+'%';
     $('progress').textContent=p<.9?'Crossing the Reach  ·  '+Math.round(p*100)+'%':'Stirring the embers';
   });
   window.ashVersion=m.version;
-  if(m.version.includes('probe')){
-    $('progress').textContent='Web check complete · Adventure in development';
-    $('splash').style.pointerEvents='none';
-  }else $('splash').hidden=true;
+  $('splash').hidden=true;
   canvas.focus();fit();visibility();
 }
 function error(e){
