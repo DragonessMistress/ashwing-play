@@ -1,8 +1,8 @@
 {
-  "version": "0.99.31-standards",
+  "version": "0.99.32-talon",
   "shell": "4a7642b1e7d3d0",
-  "loader": "64e327ba5ab2cb.loader.js",
-  "code": "11513f6515437f.wasm.unityweb",
-  "framework": "794e1f2de8c160.framework.js.unityweb",
-  "data": "4a2aaf5ca8ba99.data.unityweb"
+  "loader": "8ed2dbcc5567ba.loader.js",
+  "code": "942b7d9ba0b8bf.wasm.unityweb",
+  "framework": "7a322ea8776d82.framework.js.unityweb",
+  "data": "e554063241b770.data.unityweb"
 }
