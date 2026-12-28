@@ -1,8 +1,8 @@
 {
-  "version": "0.99.3-bells",
+  "version": "0.99.7-wind",
   "shell": "473886d485cbc5",
-  "loader": "6493651633da53.loader.js",
-  "code": "bca87d710b7b45.wasm.unityweb",
-  "framework": "00c9b7ce82055d.framework.js.unityweb",
-  "data": "19c06a4f3ed719.data.unityweb"
+  "loader": "066074fa1112f9.loader.js",
+  "code": "b8fed093dc8e11.wasm.unityweb",
+  "framework": "77f48111e1e958.framework.js.unityweb",
+  "data": "599929a90033c5.data.unityweb"
 }
