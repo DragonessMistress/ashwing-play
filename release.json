@@ -1,8 +1,8 @@
 {
-  "version": "0.99.46-gilt",
+  "version": "0.99.48-pounce",
   "shell": "90cd48f2125b8e",
-  "loader": "8a1460a503484e.loader.js",
-  "code": "d76f2a5869a8dd.wasm.unityweb",
-  "framework": "2749349d9dd90d.framework.js.unityweb",
-  "data": "486912137bea4b.data.unityweb"
+  "loader": "2fa5003df0b667.loader.js",
+  "code": "0ec4f20c83899e.wasm.unityweb",
+  "framework": "054ed23be60c44.framework.js.unityweb",
+  "data": "8d14b47e467ba0.data.unityweb"
 }
