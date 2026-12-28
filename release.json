@@ -1,8 +1,8 @@
 {
-  "version": "0.99.23-colours",
+  "version": "0.99.25-seals",
   "shell": "4a7642b1e7d3d0",
-  "loader": "d86346b6b45cb9.loader.js",
-  "code": "fb78f8de580d2e.wasm.unityweb",
-  "framework": "15d00277c8a784.framework.js.unityweb",
-  "data": "125674dd628340.data.unityweb"
+  "loader": "a95e4374606007.loader.js",
+  "code": "64a8c15df9d816.wasm.unityweb",
+  "framework": "6a25f2f335133e.framework.js.unityweb",
+  "data": "e317b529d985e2.data.unityweb"
 }
