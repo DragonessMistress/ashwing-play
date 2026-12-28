@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1e25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ashwing">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="crest.png">
+<link rel="icon" href="crest.png">
+<title>Ashwing · The Orra Reach</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body,canvas,section{position:fixed;inset:0;width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#0f1e25;color:#f7ebcd;touch-action:none}
+canvas{outline:none;display:block}
+section{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 32%,#20404a,#09151c);text-align:center;padding:5vw}
+h1{font:normal min(10vh,7vw) Georgia,serif;letter-spacing:.24em;margin:0 0 2vh;padding-left:.24em}
+p,small{font:500 12px/1.6 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#d2ba91}
+img{width:min(24vh,23vw)}
+#track{width:min(52vw,320px);height:2px;background:#405054;margin:4vh}
+#bar{width:1%;height:100%;background:#ecbb70;transition:width .18s}
+small{font-size:10px;color:#a6bab8}
+#portrait,[hidden]{display:none}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28px;font:16px Georgia,serif}
+#transfer{z-index:3;background:rgba(8,17,24,.94);gap:16px}
+@media (orientation:portrait){#portrait{display:flex;z-index:4}#portrait img{width:120px}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Ashwing"></canvas>
+<div id="safe"></div>
+<section id="splash"><img src="crest.png" alt=""><h1>ASHWING</h1><small>The Orra Reach</small><div id="track"><div id="bar"></div></div><p id="progress">Waking the valley</p><small id="version"></small><button hidden id="retry" onclick="location.reload()">Retry</button></section>
+<section id="transfer" hidden><p id="backup"></p><button id="proceed"></button><button id="close">Return to Ashwing</button><input type="file" id="pick" accept=".json,application/json,text/plain" hidden></section>
+<section id="portrait"><img src="crest.png" alt=""><h1>ASHWING</h1><p>Turn your phone to landscape</p></section>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const canvas=$('game'), portrait = matchMedia('(orientation: portrait)');
+const gameRoot=new URL('.',location.href);
+let instance, release, pixelRatio, lastCheck=Date.now();
+function fit() {
+  canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
+  const s=getComputedStyle($('safe'));
+  window.ashSafe=[s.paddingLeft,s.paddingTop,s.paddingRight,s.paddingBottom].map(parseFloat);
+}
+function visibility() {
+  if(instance) instance.SendMessage('Ashwing','BrowserVisibility',document.hidden||portrait.matches?'away':'back');
+}
+fit();
+addEventListener('resize',fit);
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+portrait.addEventListener('change',visibility);
+document.addEventListener('visibilitychange',visibility);
+addEventListener('pagehide',()=>{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+window.ashTransfer=(data)=>{
+  $('transfer').hidden=false;
+  $('backup').textContent=data?'Keep this file in Files or iCloud Drive.':'Select an Ashwing save. You can review it before restoring.';
+  $('proceed').textContent=data?'Download save':'Choose save';
+  $('close').onclick=()=>{ $('transfer').hidden=true;canvas.focus() };
+  $('proceed').onclick=()=>{
+    if(!data){$('pick').value='';$('pick').click();return}
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    link.download='Ashwing-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  };
+};
+$('pick').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>500000||file.size<16)throw Error();
+    const data=await file.text();JSON.parse(data);
+    instance.SendMessage('Ashwing','PreviewSave',data);
+    $('close').click();
+  }catch{$('backup').textContent='Could not read that save file.'}
+};
+const latest=async()=>{const r=await fetch('release.json?now='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Release unavailable');return r.json()};
+async function start(){
+  const m=release=await latest();
+  if(m.shell!=='d621d873527896' && !new URLSearchParams(location.search).has('rev')){
+    location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
+  }
+  $('version').textContent=m.version;
+  const s=document.createElement('script');
+  s.src=m.loader;
+  await new Promise((ok,fail)=>{s.onload=ok;s.onerror=fail;document.body.appendChild(s)});
+  pixelRatio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1120000/(innerHeight*innerWidth)));
+  const cfg={dataUrl:m.data,frameworkUrl:m.framework,codeUrl:m.code,productName:'Ashwing',
+    companyName:'Orra',productVersion:m.version,devicePixelRatio:pixelRatio,matchWebGLToCanvasSize:true,
+    showBanner:(message,type)=>{if(type==='error')error(message);else console.warn(message)}};
+  instance=await createUnityInstance(canvas,cfg,p=>{
+    $('bar').style.width=(p*100)+'%';
+    $('progress').textContent=p<.9?'Crossing the Reach  ·  '+Math.round(p*100)+'%':'Stirring the embers';
+  });
+  window.ashVersion=m.version;
+  if(m.version.includes('probe')){
+    $('progress').textContent='Web check complete · Adventure in development';
+    $('splash').style.pointerEvents='none';
+  }else $('splash').hidden=true;
+  canvas.focus();fit();visibility();
+}
+function error(e){
+  console.error(e);$('splash').hidden=false;
+  $('progress').textContent='Could not enter the Reach. Close other tabs and retry.';
+  $('retry').hidden=false;
+}
+start().catch(error);
+</script>
+</body>
+</html>
+
