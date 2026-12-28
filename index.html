@@ -21,11 +21,22 @@ p,small{font:500 12px/1.6 system-ui,sans-serif;letter-spacing:.15em;text-transfo
 img{width:min(24vh,23vw)}
 #track{width:min(52vw,320px);height:2px;background:#405054;margin:4vh}
 #bar{width:1%;height:100%;background:#ecbb70;transition:width .18s}
+#splash.interrupted{padding:12px 7vw}
+#splash.interrupted #track,#splash.interrupted>small:first-of-type{display:none}
+#splash.interrupted img{width:min(14vh,16vw)}
+#splash.interrupted h1{font-size:min(7vh,6vw)}
+#splash.interrupted #retry{margin-top:10px}
 small{font-size:10px;color:#a6bab8}
 #portrait,[hidden]{display:none}
 #safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28px;font:16px Georgia,serif}
-#transfer{z-index:3;background:rgba(8,17,24,.94);gap:16px}
+#transfer{z-index:3;background:rgba(8,17,24,.96);gap:min(4vh,16px);padding:1vh max(24px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(24px,env(safe-area-inset-left))}
+#transfer p{font:17px/1.25 Georgia,serif;text-transform:none;letter-spacing:.02em;margin:0;max-width:33em}
+#transfer h2{font:normal 22px Georgia,serif;letter-spacing:.095em;margin:0}
+#actions{display:flex;gap:16px}
+#transfer button{min-height:45px;cursor:pointer}
+#proceed{background:#e7be83;color:#0a1821}
+#close{border-color:transparent;color:#eac695;background:none}
 @media (orientation:portrait){#portrait{display:flex;z-index:4}#portrait img{width:120px}}
 </style>
 </head>
@@ -33,14 +44,20 @@ button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28
 <canvas id="game" tabindex="0" aria-label="Ashwing"></canvas>
 <div id="safe"></div>
 <section id="splash"><img src="crest.png" alt=""><h1>ASHWING</h1><small>The Orra Reach</small><div id="track"><div id="bar"></div></div><p id="progress">Waking the valley</p><small id="version"></small><button hidden id="retry" onclick="location.reload()">Retry</button></section>
-<section id="transfer" hidden><p id="backup"></p><button id="proceed"></button><button id="close">Return to Ashwing</button><input type="file" id="pick" accept=".json,application/json,text/plain" hidden></section>
+<section id="transfer" hidden aria-label="Transfer a saved journey">
+  <h2 id="transferTitle"></h2>
+  <p id="backup" aria-live="polite"></p>
+  <div id="actions"><button id="proceed"></button><button id="share" hidden>Share save…</button></div>
+  <button id="close">Return to Ashwing</button>
+  <input type="file" id="pick" accept=".json,.txt,application/json,text/plain" hidden>
+</section>
 <section id="portrait"><img src="crest.png" alt=""><h1>ASHWING</h1><p>Turn your phone to landscape</p></section>
 <script>
 'use strict';
 const $ = id=>document.getElementById(id);
 const canvas=$('game'), portrait = matchMedia('(orientation: portrait)');
 const gameRoot=new URL('.',location.href);
-let instance, release, pixelRatio, lastCheck=Date.now(),detail=0;
+let instance, release, pixelRatio, lastCheck=Date.now(),detail=0,interrupted=false;
 function fit() {
   canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
   const pixels=[925000,700000,540000,395000][detail];
@@ -52,6 +69,7 @@ function fit() {
   window.ashSafe=[s.paddingLeft,s.paddingTop,s.paddingRight,s.paddingBottom].map(parseFloat);
 }
 function visibility() {
+  if(interrupted)return;
   if(instance) instance.SendMessage('Ashwing','BrowserVisibility',document.hidden||portrait.matches?'away':'back');
   if(instance&&!document.hidden&&Date.now()-lastCheck>60000){
     lastCheck=Date.now();
@@ -70,17 +88,47 @@ addEventListener('storage',e=>{
 });
 addEventListener('pagehide',()=>{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('webglcontextlost',e=>{
+  // A phone can evict the graphics context when another app takes memory.
+  // Keep control of recovery with the player and preserve their local slots.
+  e.preventDefault();interrupted=true;
+  try{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')}catch{}
+  $('splash').hidden=false;$('splash').classList.add('interrupted');
+  $('progress').textContent='Graphics were interrupted. Reload to continue from your last save.';
+  $('retry').textContent='Reload game';$('retry').hidden=false;
+});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 window.ashTransfer=(data)=>{
   $('transfer').hidden=false;
-  $('backup').textContent=data?'Keep this file in Files or iCloud Drive.':'Select an Ashwing save. You can review it before restoring.';
+  $('transferTitle').textContent=data?'Keep a copy':'Restore a journey';
+  $('backup').textContent=data?'Save a copy in Files or iCloud Drive.':'Choose an Ashwing save to review before restoring.';
   $('proceed').textContent=data?'Download save':'Choose save';
-  $('close').onclick=()=>{ $('transfer').hidden=true;canvas.focus() };
+  $('share').hidden=true;
+  const name='Ashwing-'+new Date().toISOString().slice(0,19).replace(/:/g,'-');
+  $('close').onclick=()=>{
+    $('transfer').hidden=true;
+    $('share').onclick=$('proceed').onclick=null;
+    $('pick').value='';canvas.focus();
+  };
+  if(data&&navigator.canShare&&navigator.share&&window.File){
+    for(const [ext,type] of [['json','application/json'],['txt','text/plain']]){
+      // Some share sheets accept plain text files only. The two file
+      // representations have exactly the same UTF-8 contents.
+      const files=[new File([data],name+'.'+ext,{type})];
+      try{if(!navigator.canShare({files}))continue}catch{continue}
+      $('share').hidden=false;
+      $('share').onclick=async()=>{
+        try{await navigator.share({files})}
+        catch(e){if(e.name!=='AbortError')$('backup').textContent='Sharing is unavailable. Use Download save instead.'}
+      };
+      break;
+    }
+  }
   $('proceed').onclick=()=>{
     if(!data){$('pick').value='';$('pick').click();return}
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-    link.download='Ashwing-'+new Date().toISOString().slice(0,10)+'.json';
+    link.download=name+'.json';
     document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href),60000);
   };
@@ -97,7 +145,7 @@ $('pick').onchange=async e=>{
 const latest=async()=>{const r=await fetch('release.json?now='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Release unavailable');return r.json()};
 async function start(){
   const m=release=await latest();
-  if(m.shell!=='473886d485cbc5' && new URLSearchParams(location.search).get('rev')!==m.shell){
+  if(m.shell!=='4a7642b1e7d3d0' && new URLSearchParams(location.search).get('rev')!==m.shell){
     location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
   }
   $('version').textContent=m.version;
@@ -108,15 +156,19 @@ async function start(){
     companyName:'Orra',productVersion:m.version,devicePixelRatio:pixelRatio,matchWebGLToCanvasSize:false,
     showBanner:(message,type)=>{if(type==='error')error(message);else console.warn(message)}};
   instance=await createUnityInstance(canvas,cfg,p=>{
+    if(interrupted)return;
     $('bar').style.width=(p*100)+'%';
     $('progress').textContent=p<.9?'Crossing the Reach  ·  '+Math.round(p*100)+'%':'Stirring the embers';
   });
+  if(interrupted)return;
   window.ashVersion=m.version;
   $('splash').hidden=true;
   canvas.focus();fit();visibility();
 }
 function error(e){
+  if(interrupted)return;
   console.error(e);$('splash').hidden=false;
+  $('splash').classList.add('interrupted');
   $('progress').textContent='Could not enter the Reach. Close other tabs and retry.';
   $('retry').hidden=false;
 }
