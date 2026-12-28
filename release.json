@@ -1,8 +1,8 @@
 {
-  "version": "0.99.38-moonrise",
+  "version": "0.99.40-watchfire",
   "shell": "90cd48f2125b8e",
-  "loader": "64fc38fef09308.loader.js",
-  "code": "87071c69201f33.wasm.unityweb",
-  "framework": "2b3d696d124833.framework.js.unityweb",
-  "data": "5b85e071133a7f.data.unityweb"
+  "loader": "7c372092d0f704.loader.js",
+  "code": "0359603e0b188c.wasm.unityweb",
+  "framework": "a72fa1fe72771f.framework.js.unityweb",
+  "data": "5cfc669cde8679.data.unityweb"
 }
