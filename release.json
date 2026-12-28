@@ -1,8 +1,8 @@
 {
-  "version": "0.99.15-bearings",
+  "version": "0.99.21-pinch",
   "shell": "4a7642b1e7d3d0",
-  "loader": "a54df348fa50dc.loader.js",
-  "code": "c93863e493fa83.wasm.unityweb",
-  "framework": "8d00313e9d88a5.framework.js.unityweb",
-  "data": "222f516e4838db.data.unityweb"
+  "loader": "34389e3ee3ef99.loader.js",
+  "code": "0677e3321518a2.wasm.unityweb",
+  "framework": "51bec3595af22f.framework.js.unityweb",
+  "data": "3024d5fe24c4dc.data.unityweb"
 }
