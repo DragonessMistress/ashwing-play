@@ -1,8 +1,8 @@
 {
-  "version": "0.99.32-talon",
+  "version": "0.99.35-upwind",
   "shell": "4a7642b1e7d3d0",
-  "loader": "8ed2dbcc5567ba.loader.js",
-  "code": "942b7d9ba0b8bf.wasm.unityweb",
-  "framework": "7a322ea8776d82.framework.js.unityweb",
-  "data": "e554063241b770.data.unityweb"
+  "loader": "d742de8743eebd.loader.js",
+  "code": "43fa231a4ddfc2.wasm.unityweb",
+  "framework": "4c84006c65ef17.framework.js.unityweb",
+  "data": "a89c2c4a965042.data.unityweb"
 }
