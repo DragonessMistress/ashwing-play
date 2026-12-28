@@ -1,8 +1,8 @@
 {
-  "version": "0.100.7-fires",
+  "version": "0.101.0-thumbs",
   "shell": "90cd48f2125b8e",
-  "loader": "55ef52d310e605.loader.js",
-  "code": "a66d4cdf293d20.wasm.unityweb",
-  "framework": "ba4465524899e4.framework.js.unityweb",
-  "data": "45557ad01a0919.data.unityweb"
+  "loader": "1a8f8e9b7e3c86.loader.js",
+  "code": "d8cfb0c73b097d.wasm.unityweb",
+  "framework": "d15deafa2374be.framework.js.unityweb",
+  "data": "9d49527178c662.data.unityweb"
 }
