@@ -193,6 +193,21 @@ canvas.addEventListener('webglcontextlost',e=>{
   offer('Graphics were interrupted. Reload to return to the Domain.','Reload game');
 });
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+// The worker is optional. An unsupported or restricted storage context
+// must still launch the game. Registration runs alongside version lookup.
+async function offline(){
+  if(!navigator.serviceWorker)return;
+  try{
+    navigator.serviceWorker.addEventListener('message',e=>{
+      if(e.data?.type==='solo-copy' && e.data.version===release?.version)window.ashStored=!!e.data.saved;
+    });
+    if(navigator.serviceWorker.controller?.scriptURL===new URL('offline.js',gameRoot).href)return;
+    await navigator.serviceWorker.register('offline.js',{scope:'./',updateViaCache:'none'});
+    await navigator.serviceWorker.ready;
+    if(navigator.serviceWorker.controller?.scriptURL!==new URL('offline.js',gameRoot).href)await new Promise(resolve=>
+      navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+  }catch{}
+}
 async function latest(){
   const r=await nativeFetch.call(window,'release.json?now='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw Error('Release unavailable');
@@ -209,8 +224,10 @@ function loadScript(url){
 }
 async function start(){
   watch();
+  const installing=offline();
   const m=release=await attempts(latest);
-  if(m.shell!=='a7e3b7f73942c3' && new URLSearchParams(location.search).get('rev')!==m.shell){
+  await Promise.race([installing,after(1100)]);
+  if(m.shell!=='33d411c25a1ad1' && new URLSearchParams(location.search).get('rev')!==m.shell){
     location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
   }
   $('version').textContent=m.version;
@@ -261,6 +278,10 @@ async function start(){
   $('retry').hidden=true;
   $('splash').hidden=true;
   canvas.focus();fit();visibility();
+  try{
+    const worker=navigator.serviceWorker?.controller;
+    if(worker?.scriptURL===new URL('offline.js',gameRoot).href)worker.postMessage({type:'booted',build:m});
+  }catch{}
 }
 start().catch(error);
 </script>
