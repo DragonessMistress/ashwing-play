@@ -41,7 +41,10 @@ h1 svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #091721
 #splash.interrupted .emblem{width:min(14vh,16vw)}
 #splash.interrupted h1{width:min(25vw,53vh);margin:1.4vh 0 3vh}
 #splash.interrupted #progress{font-family:system-ui,sans-serif;letter-spacing:0}
-#splash.interrupted #retry{margin-top:4vh;min-height:44px;background:#e9be83;color:#091a22}
+#splash.interrupted #retry{margin-top:3vh;min-height:46px;min-width:122px;background:#edc785;color:#091a22;cursor:pointer;border:1px solid #ffe9b4;font:600 17px Georgia,serif}
+#retry{clip-path:polygon(0 50%,16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%)}
+#splash.interrupted #retry:is(:hover,:focus-visible){background:#a4ffea;outline:none}
+#splash.interrupted #retry:active{transform:scale(.97)}
 #portrait .direction{display:flex;gap:13px;align-items:center;font:normal clamp(16px,4.7vw,24px)/1.3 Georgia,serif;color:#f5dcb0;margin:6vh 0 0}
 #portrait .direction svg{width:1.72em;height:1.72em}
 #portrait,[hidden]{display:none}
@@ -66,7 +69,7 @@ button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28
   <h1 aria-label="Ashwing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5017 910" aria-hidden="true" fill="currentColor"><path d="M403 80 722 792H568L354 246ZM188 725Q181 745 186 759Q191 773 202 780Q214 788 226 788H235V798H25V788Q25 788 29 788Q34 788 34 788Q57 788 81 774Q106 759 122 725ZM403 80 408 188 160 795H90L349 203Q351 199 358 183Q364 168 373 148Q381 127 388 109Q394 90 394 80ZM518 550V589H219V550ZM541 725H691Q707 759 732 774Q756 788 779 788Q779 788 783 788Q787 788 787 788V798H494V788H503Q522 788 538 772Q553 755 541 725ZM1036 185Q1058 185 1084 187Q1111 188 1136 191Q1160 194 1179 197Q1198 201 1206 204L1197 319H1187Q1187 275 1156 249Q1125 222 1066 222Q1017 222 986 246Q954 269 953 305Q952 322 959 336Q966 349 980 361Q994 373 1011 384L1181 497Q1216 517 1236 553Q1256 589 1253 635Q1252 688 1224 728Q1196 768 1147 790Q1098 811 1034 811Q995 811 959 805Q923 798 896 787Q869 775 853 760Q846 742 847 715Q848 688 855 661Q862 634 872 615H881Q878 660 896 696Q915 732 952 753Q989 774 1039 774Q1099 773 1129 746Q1160 718 1160 678Q1160 652 1145 631Q1129 610 1095 591L938 483Q894 458 874 419Q855 379 860 335Q863 289 886 255Q909 222 948 203Q987 185 1036 185ZM1206 194 1205 211H1108V194ZM1978 198V798H1855V198ZM1564 198V798H1441V198ZM1864 481V518H1554V481ZM1444 735V798H1374V788Q1374 788 1380 788Q1385 788 1386 788Q1409 788 1425 772Q1441 757 1441 735ZM1561 735H1564Q1564 757 1581 772Q1597 788 1620 788Q1620 788 1625 788Q1631 788 1631 788V798H1561ZM1561 261V198H1631V208Q1631 208 1625 208Q1620 208 1620 208Q1597 208 1581 223Q1564 238 1564 261ZM1444 261H1441Q1441 238 1425 223Q1409 208 1386 208Q1385 208 1380 208Q1374 208 1374 208V198H1444ZM1858 735V798H1789V788Q1789 788 1794 788Q1800 788 1800 788Q1823 788 1839 772Q1854 757 1855 735ZM1975 735H1978Q1978 757 1994 773Q2010 788 2033 788Q2033 788 2039 788Q2045 788 2045 788V798H1975ZM1975 261V198H2045V208Q2045 208 2039 208Q2034 208 2034 208Q2011 208 1995 223Q1979 238 1978 261ZM1858 261H1855Q1854 238 1839 223Q1823 208 1800 208Q1800 208 1794 208Q1789 208 1789 208V198H1858ZM2164 204H2299L2441 597L2398 809ZM2601 183 2617 272 2429 706Q2429 706 2424 721Q2418 737 2412 761Q2407 785 2406 809H2398L2373 704L2592 183ZM2601 184 2796 603 2756 809 2544 353ZM2947 204 2782 706Q2782 706 2778 722Q2773 739 2768 763Q2764 786 2765 809H2756L2732 717L2885 204ZM2867 264Q2875 235 2864 221Q2852 208 2835 208H2827V198H3014V208Q3014 208 3010 208Q3007 208 3007 208Q2981 208 2959 223Q2936 237 2927 264ZM2321 264 2187 264Q2176 237 2156 223Q2135 208 2108 208Q2108 208 2104 208Q2100 208 2100 208V198H2361V208H2353Q2337 208 2324 221Q2311 235 2321 264ZM3267 198V798H3145V198ZM3148 735V798H3072V788Q3072 788 3078 788Q3084 788 3084 788Q3109 788 3127 772Q3144 757 3145 735ZM3265 735H3267Q3268 757 3286 772Q3303 788 3328 788Q3328 788 3334 788Q3340 788 3340 788L3341 798H3265ZM3265 261V198H3340L3340 208Q3340 208 3334 208Q3328 208 3328 208Q3303 208 3285 223Q3268 238 3267 261ZM3148 261H3145Q3144 238 3127 223Q3109 208 3084 208Q3083 208 3078 208Q3072 208 3072 208V198H3148ZM3510 184 4088 701 4099 811 3521 293ZM3514 737V798H3439V788Q3439 788 3448 788Q3456 788 3456 788Q3479 788 3495 773Q3511 759 3511 737ZM3623 737Q3624 759 3640 773Q3656 788 3678 788Q3678 788 3686 788Q3695 788 3695 788V798H3621V737ZM3510 184 3623 309 3623 798H3511V300Q3511 249 3506 217Q3501 184 3501 184ZM4097 198V692Q4097 725 4100 753Q4102 780 4105 796Q4108 811 4108 811H4099L3986 680L3985 198ZM4095 259V198H4169V208Q4169 208 4161 208Q4152 208 4152 208Q4130 208 4114 223Q4098 237 4097 259ZM3985 259Q3985 237 3969 223Q3953 208 3930 208Q3930 208 3922 208Q3913 208 3913 208V198H3988V259ZM4601 185Q4647 185 4691 191Q4736 197 4776 208Q4815 219 4844 235L4850 389H4842Q4826 326 4795 290Q4764 253 4720 237Q4677 222 4623 222Q4551 222 4501 255Q4450 288 4424 351Q4398 414 4398 502Q4398 585 4422 647Q4447 708 4494 741Q4541 774 4606 774Q4640 774 4672 765Q4703 755 4728 734Q4754 714 4769 684L4770 560Q4770 541 4759 531Q4747 521 4726 521H4712V512H4949V521H4936Q4891 521 4892 561L4892 691Q4871 718 4828 746Q4785 774 4726 793Q4667 811 4596 811Q4497 811 4423 773Q4349 735 4308 665Q4267 595 4267 497Q4267 400 4308 330Q4348 260 4423 222Q4498 185 4601 185Z"/></svg></h1><div class="subtitle">Dragon Domain</div>
   <div id="track"><div id="bar"></div></div>
   <p id="progress" role="status">Opening the sky gate</p>
-  <small id="version"></small><button hidden id="retry" onclick="location.reload()">Retry</button>
+  <small id="version"></small><button hidden id="retry" onclick="retry()">Retry</button>
 </div></section>
 <section id="portrait"><div class="intro">
   <img class="emblem" src="crest.png" alt="">
@@ -122,45 +125,142 @@ document.addEventListener('visibilitychange',visibility);
 addEventListener('pageshow',()=>{fit();visibility()});
 addEventListener('pagehide',()=>{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('webglcontextlost',e=>{
-  // A phone can evict the graphics context when another app takes memory.
-  // Keep control of recovery with the player.
-  e.preventDefault();interrupted=true;
-  try{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')}catch{}
-  $('splash').hidden=false;$('splash').classList.add('interrupted');
-  $('progress').textContent='Graphics were interrupted. Reload to return to the Domain.';
-  $('retry').textContent='Reload game';$('retry').hidden=false;
-});
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-const latest=async()=>{const r=await fetch('release.json?now='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Release unavailable');return r.json()};
-async function start(){
-  const m=release=await latest();
-  if(m.shell!=='bca334514c9604' && new URLSearchParams(location.search).get('rev')!==m.shell){
-    location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
+// Loading failures belong on the same splash as the initial request. A
+// transient CDN error must never be decoded as a Unity binary archive.
+let stall, retrying=false;
+const nativeFetch=window.fetch;
+const after=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const renew=(asset,n)=>n?asset+'?retry='+Date.now()+'-'+n:asset;
+function offer(message,button='Retry'){
+  $('splash').hidden=false;
+  $('splash').classList.add('interrupted');
+  $('progress').textContent=message;
+  $('retry').textContent=button;
+  if(!$('retry').hidden)return;
+  $('retry').hidden=false;
+  $('retry').focus({preventScroll:true});
+  // The player may not have loaded yet. Accept a fresh south-button
+  // press on this one browser recovery control, just like Enter or tap.
+  let previous=true;
+  function controller(){
+    if($('retry').hidden||retrying)return;
+    let down=false;
+    try{down=Array.from(navigator.getGamepads?.()||[]).some(p=>p?.buttons[0]?.pressed)}catch(e){}
+    if(down&&!previous){$('retry').click();return}
+    previous=down;
+    requestAnimationFrame(controller);
   }
-  $('version').textContent=m.version;
-  const s=document.createElement('script');
-  s.src=m.loader;
-  await new Promise((ok,fail)=>{s.onload=ok;s.onerror=fail;document.body.appendChild(s)});
-  const cfg={dataUrl:m.data,frameworkUrl:m.framework,codeUrl:m.code,productName:'Ashwing',
-    companyName:'Orra',productVersion:m.version,devicePixelRatio:pixelRatio,matchWebGLToCanvasSize:false,
-    showBanner:(message,type)=>{if(type==='error')error(message);else console.warn(message)}};
-  instance=await createUnityInstance(canvas,cfg,p=>{
-    if(interrupted)return;
-    $('bar').style.width=(p*100)+'%';
-    $('progress').textContent=p<.9?'Entering the Domain  ·  '+Math.round(p*100)+'%':'Gathering the light';
-  });
-  if(interrupted)return;
-  window.ashVersion=m.version;
-  $('splash').hidden=true;
-  canvas.focus();fit();visibility();
+  controller();
+}
+function retry(){
+  if(retrying)return;
+  retrying=true;
+  location.reload();
+}
+window.addEventListener('keydown',e=>{
+  if(!$('retry').hidden&&!e.repeat&&(e.code==='Enter'||e.code==='Space')){
+    e.preventDefault();e.stopImmediatePropagation();retry();
+  }
+},true);
+function watch(){
+  clearTimeout(stall);
+  // A stalled response may still resume. Never discard a slow download.
+  stall=setTimeout(()=>{
+    if(!interrupted&&!instance)offer('The game is taking longer than usual. Keep waiting or retry.');
+  },45000);
+}
+async function attempts(request){
+  for(let n=0;n<3;n++){
+    if(n){
+      if(interrupted)throw Error('Startup stopped');
+      $('progress').textContent='Reconnecting to the Domain';
+      await after(n===1?500:1550);
+    }
+    try{return await request(n)}
+    catch(e){if(n===2||interrupted)throw e}
+  }
 }
 function error(e){
   if(interrupted)return;
-  console.error(e);$('splash').hidden=false;
-  $('splash').classList.add('interrupted');
-  $('progress').textContent='Could not enter the Domain. Close other tabs and retry.';
-  $('retry').hidden=false;
+  interrupted=true;
+  clearTimeout(stall);
+  console.error(e);
+  offer('Ashwing could not load. Please try again in a moment.');
+}
+canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();interrupted=true;clearTimeout(stall);
+  try{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')}catch{}
+  offer('Graphics were interrupted. Reload to return to the Domain.','Reload game');
+});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+async function latest(){
+  const r=await nativeFetch.call(window,'release.json?now='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error('Release unavailable');
+  return r.json();
+}
+function loadScript(url){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=url;
+    script.onload=()=>typeof createUnityInstance==='function'?resolve():reject(Error('Invalid player script'));
+    script.onerror=()=>{script.remove();reject(Error('Player script unavailable'))};
+    document.head.appendChild(script);
+  });
+}
+async function start(){
+  watch();
+  const m=release=await attempts(latest);
+  if(m.shell!=='a7e3b7f73942c3' && new URLSearchParams(location.search).get('rev')!==m.shell){
+    location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
+  }
+  $('version').textContent=m.version;
+  // Check all response headers before a decoder sees any of them. The
+  // body stays in its original stream for Unity's progress and gzip code.
+  // The generated loader fetches each of these three relative URLs once.
+  const streams=new Map(), abort=new AbortController();
+  async function open(url){
+    const response=await attempts(async n=>{
+      const res=await nativeFetch.call(window,renew(url,n),{signal:abort.signal});
+      if(res.ok && res.status!==204 && res.headers.get('content-length')!=='0' &&
+         !/text\/html|application\/xhtml/i.test(res.headers.get('content-type')||''))return res;
+      if(res.body)res.body.cancel().catch(()=>{});
+      throw Error('Player archive unavailable ('+res.status+')');
+    });
+    streams.set(url,response);
+  }
+  try{
+    await Promise.all([attempts(n=>loadScript(renew(m.loader,n))),open(m.data),open(m.framework),open(m.code)]);
+  }catch(e){
+    abort.abort();
+    throw e;
+  }
+  const cfg={dataUrl:m.data,frameworkUrl:m.framework,codeUrl:m.code,productName:'Ashwing',
+    companyName:'Orra',productVersion:m.version,devicePixelRatio:pixelRatio,matchWebGLToCanvasSize:false,
+    showBanner:(message,type)=>{if(type==='error')error(message);else console.warn(message)}};
+  // Hand off only these responses and restore normal fetch as soon as the
+  // last stream is claimed. Neither a clone nor a second request is needed.
+  function fetchStream(url,options){
+    const response=streams.get(url);
+    if(!response)return nativeFetch.call(window,url,options);
+    streams.delete(url);
+    if(!streams.size)restore();
+    return Promise.resolve(response);
+  }
+  function restore(){if(window.fetch===fetchStream)window.fetch=nativeFetch}
+  window.fetch=fetchStream;
+  try{
+    instance=await createUnityInstance(canvas,cfg,p=>{
+      if(interrupted)return;
+      watch();
+      $('bar').style.width=(p*100)+'%';
+      $('progress').textContent=p<.9?'Entering the Domain  ·  '+Math.round(p*100)+'%':'Gathering the light';
+    });
+  }finally{restore();clearTimeout(stall)}
+  if(interrupted)return;
+  window.ashVersion=m.version;
+  $('retry').hidden=true;
+  $('splash').hidden=true;
+  canvas.focus();fit();visibility();
 }
 start().catch(error);
 </script>
