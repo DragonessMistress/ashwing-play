@@ -10,17 +10,17 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="crest.png">
 <link rel="icon" href="crest.png">
-<title>Ashwing · The Orra Reach</title>
-<meta name="description" content="Take wing as Vesper, a young dragon in a living valley of river cities, forest lairs and mountain eyries.">
-<meta property="og:title" content="Ashwing · The Orra Reach">
+<title>Ashwing · Dragon Domain</title>
+<meta name="description" content="Fly through the Dragon Domain, practise a diving strike and face the wardens of the training court.">
+<meta property="og:title" content="Ashwing · Dragon Domain">
 <meta property="og:image" content="https://dragonessmistress.github.io/ashwing-play/frontispiece.jpg">
-<meta property="og:image:alt" content="Vesper soaring over Bellwater at sunset">
+<meta property="og:image:alt" content="Vesper in the gardens of the Dragon Domain">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body,canvas,section{position:fixed;inset:0;width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#0f1e25;color:#f7ebcd;touch-action:none}
 canvas{outline:none;display:block}
 section{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 32%,#20404a,#09151c);text-align:center;padding:5vw}
-body{--art:url('frontispiece.jpg?v=da9a79ad40be40');--shade:#081722}
+body{--art:url('frontispiece.jpg?v=634c7cc1851241');--shade:#081722}
 #splash,#portrait{background:linear-gradient(90deg,rgba(6,19,28,.99),rgba(6,19,28,.87) 23%,rgba(6,19,28,.68) 35%,rgba(6,19,28,.03) 56%),
  linear-gradient(0deg,rgba(6,19,28,.58),transparent 28%),var(--art) 76% 48%/cover no-repeat,var(--shade);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:flex-start;width:49.8%;height:100%;padding:0 1vw 9vh;text-shadow:0 1px 4px #06131f}
@@ -47,13 +47,6 @@ h1 svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #091721
 #portrait,[hidden]{display:none}
 #safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28px;font:16px Georgia,serif}
-#transfer{z-index:3;background:rgba(8,17,24,.96);gap:min(4vh,16px);padding:1vh max(24px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(24px,env(safe-area-inset-left))}
-#transfer p{font:17px/1.25 Georgia,serif;text-transform:none;letter-spacing:.02em;margin:0;max-width:33em}
-#transfer h2{font:normal 22px Georgia,serif;letter-spacing:.095em;margin:0}
-#actions{display:flex;gap:16px}
-#transfer button{min-height:45px;cursor:pointer}
-#proceed{background:#e7be83;color:#0a1821}
-#close{border-color:transparent;color:#eac695;background:none}
 @media (orientation:portrait){
  #portrait{display:flex;z-index:4;background:var(--shade);justify-content:flex-end}
  #portrait:before{content:"";position:absolute;inset:0 0 31%;box-shadow:inset 0 -4px var(--shade);background:linear-gradient(to top,var(--shade) 3%,transparent 39%),var(--art) 75% 50%/cover no-repeat}
@@ -70,21 +63,14 @@ button{border:1px solid #d2ba91;background:#132a32;color:#fae7bd;padding:12px 28
 <div id="safe"></div>
 <section id="splash"><div class="intro">
   <img class="emblem" src="crest.png" alt="">
-  <h1 aria-label="Ashwing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5017 910" aria-hidden="true" fill="currentColor"><path d="M403 80 722 792H568L354 246ZM188 725Q181 745 186 759Q191 773 202 780Q214 788 226 788H235V798H25V788Q25 788 29 788Q34 788 34 788Q57 788 81 774Q106 759 122 725ZM403 80 408 188 160 795H90L349 203Q351 199 358 183Q364 168 373 148Q381 127 388 109Q394 90 394 80ZM518 550V589H219V550ZM541 725H691Q707 759 732 774Q756 788 779 788Q779 788 783 788Q787 788 787 788V798H494V788H503Q522 788 538 772Q553 755 541 725ZM1036 185Q1058 185 1084 187Q1111 188 1136 191Q1160 194 1179 197Q1198 201 1206 204L1197 319H1187Q1187 275 1156 249Q1125 222 1066 222Q1017 222 986 246Q954 269 953 305Q952 322 959 336Q966 349 980 361Q994 373 1011 384L1181 497Q1216 517 1236 553Q1256 589 1253 635Q1252 688 1224 728Q1196 768 1147 790Q1098 811 1034 811Q995 811 959 805Q923 798 896 787Q869 775 853 760Q846 742 847 715Q848 688 855 661Q862 634 872 615H881Q878 660 896 696Q915 732 952 753Q989 774 1039 774Q1099 773 1129 746Q1160 718 1160 678Q1160 652 1145 631Q1129 610 1095 591L938 483Q894 458 874 419Q855 379 860 335Q863 289 886 255Q909 222 948 203Q987 185 1036 185ZM1206 194 1205 211H1108V194ZM1978 198V798H1855V198ZM1564 198V798H1441V198ZM1864 481V518H1554V481ZM1444 735V798H1374V788Q1374 788 1380 788Q1385 788 1386 788Q1409 788 1425 772Q1441 757 1441 735ZM1561 735H1564Q1564 757 1581 772Q1597 788 1620 788Q1620 788 1625 788Q1631 788 1631 788V798H1561ZM1561 261V198H1631V208Q1631 208 1625 208Q1620 208 1620 208Q1597 208 1581 223Q1564 238 1564 261ZM1444 261H1441Q1441 238 1425 223Q1409 208 1386 208Q1385 208 1380 208Q1374 208 1374 208V198H1444ZM1858 735V798H1789V788Q1789 788 1794 788Q1800 788 1800 788Q1823 788 1839 772Q1854 757 1855 735ZM1975 735H1978Q1978 757 1994 773Q2010 788 2033 788Q2033 788 2039 788Q2045 788 2045 788V798H1975ZM1975 261V198H2045V208Q2045 208 2039 208Q2034 208 2034 208Q2011 208 1995 223Q1979 238 1978 261ZM1858 261H1855Q1854 238 1839 223Q1823 208 1800 208Q1800 208 1794 208Q1789 208 1789 208V198H1858ZM2164 204H2299L2441 597L2398 809ZM2601 183 2617 272 2429 706Q2429 706 2424 721Q2418 737 2412 761Q2407 785 2406 809H2398L2373 704L2592 183ZM2601 184 2796 603 2756 809 2544 353ZM2947 204 2782 706Q2782 706 2778 722Q2773 739 2768 763Q2764 786 2765 809H2756L2732 717L2885 204ZM2867 264Q2875 235 2864 221Q2852 208 2835 208H2827V198H3014V208Q3014 208 3010 208Q3007 208 3007 208Q2981 208 2959 223Q2936 237 2927 264ZM2321 264 2187 264Q2176 237 2156 223Q2135 208 2108 208Q2108 208 2104 208Q2100 208 2100 208V198H2361V208H2353Q2337 208 2324 221Q2311 235 2321 264ZM3267 198V798H3145V198ZM3148 735V798H3072V788Q3072 788 3078 788Q3084 788 3084 788Q3109 788 3127 772Q3144 757 3145 735ZM3265 735H3267Q3268 757 3286 772Q3303 788 3328 788Q3328 788 3334 788Q3340 788 3340 788L3341 798H3265ZM3265 261V198H3340L3340 208Q3340 208 3334 208Q3328 208 3328 208Q3303 208 3285 223Q3268 238 3267 261ZM3148 261H3145Q3144 238 3127 223Q3109 208 3084 208Q3083 208 3078 208Q3072 208 3072 208V198H3148ZM3510 184 4088 701 4099 811 3521 293ZM3514 737V798H3439V788Q3439 788 3448 788Q3456 788 3456 788Q3479 788 3495 773Q3511 759 3511 737ZM3623 737Q3624 759 3640 773Q3656 788 3678 788Q3678 788 3686 788Q3695 788 3695 788V798H3621V737ZM3510 184 3623 309 3623 798H3511V300Q3511 249 3506 217Q3501 184 3501 184ZM4097 198V692Q4097 725 4100 753Q4102 780 4105 796Q4108 811 4108 811H4099L3986 680L3985 198ZM4095 259V198H4169V208Q4169 208 4161 208Q4152 208 4152 208Q4130 208 4114 223Q4098 237 4097 259ZM3985 259Q3985 237 3969 223Q3953 208 3930 208Q3930 208 3922 208Q3913 208 3913 208V198H3988V259ZM4601 185Q4647 185 4691 191Q4736 197 4776 208Q4815 219 4844 235L4850 389H4842Q4826 326 4795 290Q4764 253 4720 237Q4677 222 4623 222Q4551 222 4501 255Q4450 288 4424 351Q4398 414 4398 502Q4398 585 4422 647Q4447 708 4494 741Q4541 774 4606 774Q4640 774 4672 765Q4703 755 4728 734Q4754 714 4769 684L4770 560Q4770 541 4759 531Q4747 521 4726 521H4712V512H4949V521H4936Q4891 521 4892 561L4892 691Q4871 718 4828 746Q4785 774 4726 793Q4667 811 4596 811Q4497 811 4423 773Q4349 735 4308 665Q4267 595 4267 497Q4267 400 4308 330Q4348 260 4423 222Q4498 185 4601 185Z"/></svg></h1><div class="subtitle">The Orra Reach</div>
+  <h1 aria-label="Ashwing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5017 910" aria-hidden="true" fill="currentColor"><path d="M403 80 722 792H568L354 246ZM188 725Q181 745 186 759Q191 773 202 780Q214 788 226 788H235V798H25V788Q25 788 29 788Q34 788 34 788Q57 788 81 774Q106 759 122 725ZM403 80 408 188 160 795H90L349 203Q351 199 358 183Q364 168 373 148Q381 127 388 109Q394 90 394 80ZM518 550V589H219V550ZM541 725H691Q707 759 732 774Q756 788 779 788Q779 788 783 788Q787 788 787 788V798H494V788H503Q522 788 538 772Q553 755 541 725ZM1036 185Q1058 185 1084 187Q1111 188 1136 191Q1160 194 1179 197Q1198 201 1206 204L1197 319H1187Q1187 275 1156 249Q1125 222 1066 222Q1017 222 986 246Q954 269 953 305Q952 322 959 336Q966 349 980 361Q994 373 1011 384L1181 497Q1216 517 1236 553Q1256 589 1253 635Q1252 688 1224 728Q1196 768 1147 790Q1098 811 1034 811Q995 811 959 805Q923 798 896 787Q869 775 853 760Q846 742 847 715Q848 688 855 661Q862 634 872 615H881Q878 660 896 696Q915 732 952 753Q989 774 1039 774Q1099 773 1129 746Q1160 718 1160 678Q1160 652 1145 631Q1129 610 1095 591L938 483Q894 458 874 419Q855 379 860 335Q863 289 886 255Q909 222 948 203Q987 185 1036 185ZM1206 194 1205 211H1108V194ZM1978 198V798H1855V198ZM1564 198V798H1441V198ZM1864 481V518H1554V481ZM1444 735V798H1374V788Q1374 788 1380 788Q1385 788 1386 788Q1409 788 1425 772Q1441 757 1441 735ZM1561 735H1564Q1564 757 1581 772Q1597 788 1620 788Q1620 788 1625 788Q1631 788 1631 788V798H1561ZM1561 261V198H1631V208Q1631 208 1625 208Q1620 208 1620 208Q1597 208 1581 223Q1564 238 1564 261ZM1444 261H1441Q1441 238 1425 223Q1409 208 1386 208Q1385 208 1380 208Q1374 208 1374 208V198H1444ZM1858 735V798H1789V788Q1789 788 1794 788Q1800 788 1800 788Q1823 788 1839 772Q1854 757 1855 735ZM1975 735H1978Q1978 757 1994 773Q2010 788 2033 788Q2033 788 2039 788Q2045 788 2045 788V798H1975ZM1975 261V198H2045V208Q2045 208 2039 208Q2034 208 2034 208Q2011 208 1995 223Q1979 238 1978 261ZM1858 261H1855Q1854 238 1839 223Q1823 208 1800 208Q1800 208 1794 208Q1789 208 1789 208V198H1858ZM2164 204H2299L2441 597L2398 809ZM2601 183 2617 272 2429 706Q2429 706 2424 721Q2418 737 2412 761Q2407 785 2406 809H2398L2373 704L2592 183ZM2601 184 2796 603 2756 809 2544 353ZM2947 204 2782 706Q2782 706 2778 722Q2773 739 2768 763Q2764 786 2765 809H2756L2732 717L2885 204ZM2867 264Q2875 235 2864 221Q2852 208 2835 208H2827V198H3014V208Q3014 208 3010 208Q3007 208 3007 208Q2981 208 2959 223Q2936 237 2927 264ZM2321 264 2187 264Q2176 237 2156 223Q2135 208 2108 208Q2108 208 2104 208Q2100 208 2100 208V198H2361V208H2353Q2337 208 2324 221Q2311 235 2321 264ZM3267 198V798H3145V198ZM3148 735V798H3072V788Q3072 788 3078 788Q3084 788 3084 788Q3109 788 3127 772Q3144 757 3145 735ZM3265 735H3267Q3268 757 3286 772Q3303 788 3328 788Q3328 788 3334 788Q3340 788 3340 788L3341 798H3265ZM3265 261V198H3340L3340 208Q3340 208 3334 208Q3328 208 3328 208Q3303 208 3285 223Q3268 238 3267 261ZM3148 261H3145Q3144 238 3127 223Q3109 208 3084 208Q3083 208 3078 208Q3072 208 3072 208V198H3148ZM3510 184 4088 701 4099 811 3521 293ZM3514 737V798H3439V788Q3439 788 3448 788Q3456 788 3456 788Q3479 788 3495 773Q3511 759 3511 737ZM3623 737Q3624 759 3640 773Q3656 788 3678 788Q3678 788 3686 788Q3695 788 3695 788V798H3621V737ZM3510 184 3623 309 3623 798H3511V300Q3511 249 3506 217Q3501 184 3501 184ZM4097 198V692Q4097 725 4100 753Q4102 780 4105 796Q4108 811 4108 811H4099L3986 680L3985 198ZM4095 259V198H4169V208Q4169 208 4161 208Q4152 208 4152 208Q4130 208 4114 223Q4098 237 4097 259ZM3985 259Q3985 237 3969 223Q3953 208 3930 208Q3930 208 3922 208Q3913 208 3913 208V198H3988V259ZM4601 185Q4647 185 4691 191Q4736 197 4776 208Q4815 219 4844 235L4850 389H4842Q4826 326 4795 290Q4764 253 4720 237Q4677 222 4623 222Q4551 222 4501 255Q4450 288 4424 351Q4398 414 4398 502Q4398 585 4422 647Q4447 708 4494 741Q4541 774 4606 774Q4640 774 4672 765Q4703 755 4728 734Q4754 714 4769 684L4770 560Q4770 541 4759 531Q4747 521 4726 521H4712V512H4949V521H4936Q4891 521 4892 561L4892 691Q4871 718 4828 746Q4785 774 4726 793Q4667 811 4596 811Q4497 811 4423 773Q4349 735 4308 665Q4267 595 4267 497Q4267 400 4308 330Q4348 260 4423 222Q4498 185 4601 185Z"/></svg></h1><div class="subtitle">Dragon Domain</div>
   <div id="track"><div id="bar"></div></div>
-  <p id="progress" role="status">Waking the valley</p>
+  <p id="progress" role="status">Opening the sky gate</p>
   <small id="version"></small><button hidden id="retry" onclick="location.reload()">Retry</button>
 </div></section>
-<section id="transfer" hidden aria-label="Transfer a saved journey">
-  <h2 id="transferTitle"></h2>
-  <p id="backup" aria-live="polite"></p>
-  <div id="actions"><button id="proceed"></button><button id="share" hidden>Share save…</button></div>
-  <button id="close">Return to Ashwing</button>
-  <input type="file" id="pick" accept=".json,.txt,application/json,text/plain" hidden>
-</section>
 <section id="portrait"><div class="intro">
   <img class="emblem" src="crest.png" alt="">
-  <h1 aria-label="Ashwing"></h1><div class="subtitle">The Orra Reach</div>
+  <h1 aria-label="Ashwing"></h1><div class="subtitle">Dragon Domain</div>
   <p class="direction"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <rect x="6" y="16" width="26" height="15" rx="3"/><path d="M28 22v3M4 13a11 11 0 0 1 19-5l2 3m0-7v7h-7"/></svg>Turn your phone sideways</p>
 </div></section>
@@ -121,69 +107,22 @@ if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 portrait.addEventListener('change',visibility);
 document.addEventListener('visibilitychange',visibility);
 addEventListener('pageshow',()=>{fit();visibility()});
-addEventListener('storage',e=>{
-  if(instance&&(e.key==='orra.ashwing.a'||e.key==='orra.ashwing.b'))instance.SendMessage('Ashwing','SaveChanged','changed');
-});
 addEventListener('pagehide',()=>{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('webglcontextlost',e=>{
   // A phone can evict the graphics context when another app takes memory.
-  // Keep control of recovery with the player and preserve their local slots.
+  // Keep control of recovery with the player.
   e.preventDefault();interrupted=true;
   try{if(instance)instance.SendMessage('Ashwing','BrowserVisibility','away')}catch{}
   $('splash').hidden=false;$('splash').classList.add('interrupted');
-  $('progress').textContent='Graphics were interrupted. Reload to continue from your last save.';
+  $('progress').textContent='Graphics were interrupted. Reload to return to the Domain.';
   $('retry').textContent='Reload game';$('retry').hidden=false;
 });
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-window.ashTransfer=(data)=>{
-  $('transfer').hidden=false;
-  $('transferTitle').textContent=data?'Keep a copy':'Restore a journey';
-  $('backup').textContent=data?'Save a copy in Files or iCloud Drive.':'Choose an Ashwing save to review before restoring.';
-  $('proceed').textContent=data?'Download save':'Choose save';
-  $('share').hidden=true;
-  const name='Ashwing-'+new Date().toISOString().slice(0,19).replace(/:/g,'-');
-  $('close').onclick=()=>{
-    $('transfer').hidden=true;
-    $('share').onclick=$('proceed').onclick=null;
-    $('pick').value='';canvas.focus();
-  };
-  if(data&&navigator.canShare&&navigator.share&&window.File){
-    for(const [ext,type] of [['json','application/json'],['txt','text/plain']]){
-      // Some share sheets accept plain text files only. The two file
-      // representations have exactly the same UTF-8 contents.
-      const files=[new File([data],name+'.'+ext,{type})];
-      try{if(!navigator.canShare({files}))continue}catch{continue}
-      $('share').hidden=false;
-      $('share').onclick=async()=>{
-        try{await navigator.share({files})}
-        catch(e){if(e.name!=='AbortError')$('backup').textContent='Sharing is unavailable. Use Download save instead.'}
-      };
-      break;
-    }
-  }
-  $('proceed').onclick=()=>{
-    if(!data){$('pick').value='';$('pick').click();return}
-    const link=document.createElement('a');
-    link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-    link.download=name+'.json';
-    document.body.appendChild(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
-  };
-};
-$('pick').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    if(file.size>500000||file.size<16)throw Error();
-    const data=await file.text();JSON.parse(data);
-    instance.SendMessage('Ashwing','PreviewSave',data);
-    $('close').click();
-  }catch{$('backup').textContent='Could not read that save file.'}
-};
 const latest=async()=>{const r=await fetch('release.json?now='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Release unavailable');return r.json()};
 async function start(){
   const m=release=await latest();
-  if(m.shell!=='90cd48f2125b8e' && new URLSearchParams(location.search).get('rev')!==m.shell){
+  if(m.shell!=='c49d8919ea93a9' && new URLSearchParams(location.search).get('rev')!==m.shell){
     location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
   }
   $('version').textContent=m.version;
@@ -196,7 +135,7 @@ async function start(){
   instance=await createUnityInstance(canvas,cfg,p=>{
     if(interrupted)return;
     $('bar').style.width=(p*100)+'%';
-    $('progress').textContent=p<.9?'Crossing the Reach  ·  '+Math.round(p*100)+'%':'Stirring the embers';
+    $('progress').textContent=p<.9?'Entering the Domain  ·  '+Math.round(p*100)+'%':'Gathering the light';
   });
   if(interrupted)return;
   window.ashVersion=m.version;
@@ -207,7 +146,7 @@ function error(e){
   if(interrupted)return;
   console.error(e);$('splash').hidden=false;
   $('splash').classList.add('interrupted');
-  $('progress').textContent='Could not enter the Reach. Close other tabs and retry.';
+  $('progress').textContent='Could not enter the Domain. Close other tabs and retry.';
   $('retry').hidden=false;
 }
 start().catch(error);
