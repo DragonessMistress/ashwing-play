@@ -1,8 +1,8 @@
 {
-  "version": "2.3.0",
-  "shell": "c49d8919ea93a9",
-  "loader": "4a8e4c1654e86a.loader.js",
-  "code": "81fa6de69adcf9.wasm.unityweb",
-  "framework": "4b73bcb4f84b9a.framework.js.unityweb",
-  "data": "28a97db28ac4d0.data.unityweb"
+  "version": "2.4.0",
+  "shell": "bca334514c9604",
+  "loader": "d4f8a1fdc7d24a.loader.js",
+  "code": "36b6d4cc09bb00.wasm.unityweb",
+  "framework": "4c99bf73a6ba9c.framework.js.unityweb",
+  "data": "6c170516547096.data.unityweb"
 }

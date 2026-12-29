@@ -81,11 +81,24 @@ const canvas=$('game'), portrait = matchMedia('(orientation: portrait)');
 const gameRoot=new URL('.',location.href);
 const titleArt=document.querySelector('#splash h1 svg');
 document.querySelector('#portrait h1').appendChild(titleArt.cloneNode(true));
-let instance, release, pixelRatio, lastCheck=Date.now(),detail=0,interrupted=false;
+// Heap/CPU hints choose a starting point only. An observation period in
+// Unity adjusts Auto with hysteresis. Switching input never changes budget.
+const handheld=/iPhone|iPad|iPod|Android/.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints>0 && matchMedia('(pointer: coarse)').matches);
+const memory=navigator.deviceMemory||0, cores=navigator.hardwareConcurrency||0;
+const limited=(memory>0&&memory<=2)||(cores>0&&cores<=2)||!!navigator.connection?.saveData;
+window.ashCapacity=limited?-1:handheld?0:memory>=8&&cores>=8?2:1;
+let instance, release, pixelRatio, lastCheck=Date.now(),detail=-window.ashCapacity,interrupted=false;
 function fit() {
   canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
-  const pixels=[925000,700000,540000,395000][detail];
-  pixelRatio=Math.min(window.devicePixelRatio||1,[1.72,1.52,1.33,1.14][detail],Math.sqrt(pixels/Math.max(1,innerWidth*innerHeight)));
+  const tier=2+detail;
+  // Cap total fragments on ultrawide, high-density and handheld screens.
+  const budget=[3900000,2100000,925000,700000,540000,395000][tier];
+  const pixels=handheld?Math.min(budget,tier===1?1360000:1780000):budget;
+  // On a standard-density desktop, Ultra can downsample fine geometry.
+  const density=Math.max(window.devicePixelRatio||1,!handheld&&tier===0?1.5:1);
+  pixelRatio=Math.min(density,[2.5,2.08,1.72,1.52,1.33,1.14][tier],
+      Math.sqrt(pixels/Math.max(1,innerWidth*innerHeight)),4096/Math.max(1,innerWidth,innerHeight));
   const width=Math.max(1,Math.round(innerWidth*pixelRatio)),height=Math.max(1,Math.round(innerHeight*pixelRatio));
   if(canvas.width!==width)canvas.width=width;
   if(canvas.height!==height)canvas.height=height;
@@ -100,7 +113,7 @@ function visibility() {
     latest().then(m=>{if(m.version!==release.version)instance.SendMessage('Ashwing','NewVersion',m.version)}).catch(()=>{});
   }
 }
-window.ashDetail=level=>{detail=level;fit()};
+window.ashDetail=level=>{detail=Math.max(-2,Math.min(3,level|0));fit()};
 fit();
 addEventListener('resize',fit);
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
@@ -122,7 +135,7 @@ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 const latest=async()=>{const r=await fetch('release.json?now='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Release unavailable');return r.json()};
 async function start(){
   const m=release=await latest();
-  if(m.shell!=='c49d8919ea93a9' && new URLSearchParams(location.search).get('rev')!==m.shell){
+  if(m.shell!=='bca334514c9604' && new URLSearchParams(location.search).get('rev')!==m.shell){
     location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
   }
   $('version').textContent=m.version;
