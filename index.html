@@ -20,7 +20,7 @@
 html,body,canvas,section{position:fixed;inset:0;width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#0f1e25;color:#f7ebcd;touch-action:none}
 canvas{outline:none;display:block}
 section{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 32%,#20404a,#09151c);text-align:center;padding:5vw}
-body{--art:url('frontispiece.jpg?v=634c7cc1851241');--shade:#081722}
+body{--art:url('frontispiece.jpg?v=2e7e4bb0c0de7f');--shade:#081722}
 #splash,#portrait{background:linear-gradient(90deg,rgba(6,19,28,.99),rgba(6,19,28,.87) 23%,rgba(6,19,28,.68) 35%,rgba(6,19,28,.03) 56%),
  linear-gradient(0deg,rgba(6,19,28,.58),transparent 28%),var(--art) 76% 48%/cover no-repeat,var(--shade);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:flex-start;width:49.8%;height:100%;padding:0 1vw 9vh;text-shadow:0 1px 4px #06131f}
@@ -227,7 +227,7 @@ async function start(){
   const installing=offline();
   const m=release=await attempts(latest);
   await Promise.race([installing,after(1100)]);
-  if(m.shell!=='33d411c25a1ad1' && new URLSearchParams(location.search).get('rev')!==m.shell){
+  if(m.shell!=='69061c13244fe2' && new URLSearchParams(location.search).get('rev')!==m.shell){
     location.replace(gameRoot+'?rev='+encodeURIComponent(m.shell));return;
   }
   $('version').textContent=m.version;
