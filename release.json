@@ -1,8 +1,8 @@
 {
-  "version": "2.23.0",
+  "version": "2.24.0",
   "shell": "69061c13244fe2",
-  "loader": "71ccf889f550ef.loader.js",
-  "code": "1a1c368d1e2513.wasm.unityweb",
-  "framework": "6f3518e7766f98.framework.js.unityweb",
-  "data": "41436005ba5c48.data.unityweb"
+  "loader": "1db282918c959c.loader.js",
+  "code": "b8c3bcb29fa291.wasm.unityweb",
+  "framework": "04e534eadd2c61.framework.js.unityweb",
+  "data": "d6e50fd26c4489.data.unityweb"
 }
